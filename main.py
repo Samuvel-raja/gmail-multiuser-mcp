@@ -3,77 +3,104 @@ load_dotenv()
 import os
 
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 
 from services.gmail_service import get_gmail_tools
+from pydantic import BaseModel,EmailStr
+from helper.common import Common
+from core.exceptions import GmailToolError,ToolNotFoundError
 
+common =Common()
 
-
-tools = get_gmail_tools(os.get("ACCESS_TOKEN"),os.get("REFRESH_TOKEN"))
+tools = get_gmail_tools(os.getenv("ACCESS_TOKEN"),os.getenv("REFRESH_TOKEN"))
 mcp = FastMCP()
 
-print(tools)
+
+# print(tools)
+
+class EmailInput(BaseModel):
+   to:list[EmailStr]
+   subject:str
+   message:str
+   user_id:str
+
+class SearchEmailInput(BaseModel):
+     query:str
+
+class GetEmailInput(BaseModel):
+     message_id:str
+
+class GetGmailThread(BaseModel):
+     thread_id:str
+
+@mcp.tool()
+def create_gmail_draft(data:EmailInput):
+        tool = tools.get("create_gmail_draft")
+        if not tool:
+             raise ToolNotFoundError("create_gmail_draft")
+        try:
+            payload = common.get_formatted_payload(data)
+            user_id = data.user_id
+            result = tool.invoke(payload)
+            return result
+        except Exception as e:
+             raise GmailToolError("CREATE DRAFT FAILED",f"Email draft failed {e}") from e
 
 
 @mcp.tool()
-def create_gmail_draft():
+def send_gmail_msg(data:EmailInput):
+    tool = tools.get("send_gmail_message")
+    if not tool:
+             raise ToolNotFoundError("send_gmail_message")
     try:
-        tool = tools.get("create_gmail_draft")
-        result = tool.invoke({
-        "to": ["samuvel@wizzgeeks.com"],
-        "subject":"simple",
-        "message": "Hello from MCP"
-        })
+        payload = common.get_formatted_payload(data)
+        result = tool.invoke(payload)
         return result
     except Exception as e:
-        return {
-            "message":f"Create Draft failed:  {e}"
-        }
-
-
-@mcp.tool()
-def send_gmail_msg():
-  try:
-    tool = tools.get("send_gmail_message")
-    result = tool.invoke({
-    "to": ["samuvel@wizzgeeks.com"],
-    "subject":"simple",
-    "message": "Hello from MCP"
-    })
-    return result
-  except Exception as e:
-     return {
-        "message":f"Send Failed failed:  {e}"
-     }
+         raise GmailToolError("SEND GMAIL MESSAGE",f"Send Message Failed : {e}") from e
   
   
 
 @mcp.tool()
-def get_gmail_message(message_id:str):
-   try:
+def get_gmail_message(data:GetEmailInput):
       tool = tools.get("get_gmail_message")
-      result = tool.invoke({"message_id":message_id})
-      return result
-   except Exception as e:
-      return {
-            "message": f"Failed to get message: {e}"
-      }
+      if not tool:
+             raise ToolNotFoundError("get_gmail_message")
+      try:
+        message_id = common.get_dumped_data(data)
+        result = tool.invoke(message_id)
+        return result
+      except Exception as e:
+           raise GmailToolError("GET GMAIL FAILED",f"Get Message Failed for message_id {message_id} : {e}") from e
    
 @mcp.tool()
-def search_gmail():
-   try:
+def search_gmail(data:SearchEmailInput):
+    print(data)
     tool = tools.get("search_gmail")
-    result = tool.invoke({"query":"newer_than:1d"})
-    return result
-   except Exception as e:
-      return {
-         "message":f"Failed to search {e}"
-      }
+    if not tool:
+        raise ToolNotFoundError("search_gmail")
+    try:
+        query = common.get_dumped_data(data)
+        result = tool.invoke(query)
+        return result
+    except Exception as e:
+        raise GmailToolError("SEATCH GMAIL FAILED",f"Seach Message Failed for query {query} : {e}") from e
+
 
 
 @mcp.tool()
-def get_gmail_thread():
-   pass
+def get_gmail_thread(data:GetGmailThread):
+    tool = tools.get("get_gmail_thread")
+    if not tool:
+        raise ToolNotFoundError("get_gmail_thread")
+    try:
+        thread_id = common.get_dumped_data(data)
+        result = tool.invoke(thread_id)
+        return result
+    except Exception as e:
+        raise GmailToolError("GET GMAIL THREAD FAILED",f"Get Thread Failed for thread_id {thread_id} : {e}") from e
 
+    
 @mcp.tool()
 def health():
     return "welcome"

@@ -9,5 +9,7 @@ dependencies = [
     "fastmcp>=3.4.2",
     "langchain-google-community[gmail]>=4.0.0",
     "langchain-mcp-adapters>=0.3.0",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.14.1",
     "python-dotenv>=1.2.2",
 ]

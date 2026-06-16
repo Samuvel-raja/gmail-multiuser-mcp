@@ -513,6 +513,8 @@ dependencies = [
     { name = "fastmcp" },
     { name = "langchain-google-community", extra = ["gmail"] },
     { name = "langchain-mcp-adapters" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
     { name = "python-dotenv" },
 ]
 
@@ -522,6 +524,8 @@ requires-dist = [
     { name = "fastmcp", specifier = ">=3.4.2" },
     { name = "langchain-google-community", extras = ["gmail"], specifier = ">=4.0.0" },
     { name = "langchain-mcp-adapters", specifier = ">=0.3.0" },
+    { name = "pydantic", specifier = ">=2.13.4" },
+    { name = "pydantic-settings", specifier = ">=2.14.1" },
     { name = "python-dotenv", specifier = ">=1.2.2" },
 ]
 
