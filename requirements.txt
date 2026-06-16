@@ -1,0 +1,4 @@
+fastmcp
+python-dotenv
+langchain-google-community[gmail]
+langchain-mcp-adapters
