@@ -10,7 +10,10 @@ from helper.common import Common
 def get_gmail_tools():
     auth_token = Common.get_header_authorization()
     user_data = Common.get_user(auth_token)
-    
+
+    print("user_data", user_data)
+    print("auth_token", auth_token)
+
     if user_data is None:
         raise TokenNotFoundError("USER_DATA_ERROR","USER_DATA Not found")
     if user_data.get("access_token") is None:
