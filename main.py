@@ -7,8 +7,6 @@ from services.gmail_service import get_gmail_tools
 from pydantic import BaseModel,EmailStr
 from helper.common import Common
 from core.exceptions import GmailToolError,ToolNotFoundError
-from fastmcp.server.dependencies import get_http_headers
-from fastmcp.dependencies import CurrentHeaders
 
 
 print("GOOGLE_CLIENT_ID =", os.getenv("GOOGLE_CLIENT_ID"), flush=True)
@@ -31,6 +29,12 @@ class GetEmailInput(BaseModel):
 
 class GetGmailThread(BaseModel):
      thread_id:str
+
+
+
+@mcp.tool
+def health_check():
+    return "OK"
 
 @mcp.tool()
 def create_gmail_draft(data:EmailInput):
