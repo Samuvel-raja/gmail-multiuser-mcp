@@ -9,12 +9,11 @@ from core.exceptions import TokenNotFoundError
 def get_gmail_tools(ACCESS_TOKEN,REFRESH_TOKEN):
     if ACCESS_TOKEN is None:
         raise TokenNotFoundError("ACCESS_TOKEN ERROR","ACCESS_TOKEN expired or invalid")
-
     try:
         creds = Credentials(
-        token=ACCESS_TOKEN,
-        refresh_token=REFRESH_TOKEN,
-        token_uri="https://oauth2.googleapis.com/token",
+        token=os.getenv("ACCESS_TOKEN"),
+        refresh_token=os.getenv("REFRESH_TOKEN"),
+        token_uri=os.getenv("GOOGLE_TOKEN_URI"),
         client_id=os.getenv("GOOGLE_CLIENT_ID"),
         client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),
         scopes=["email", 

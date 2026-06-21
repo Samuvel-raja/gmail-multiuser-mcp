@@ -5,9 +5,14 @@ async def client_func():
     client = MultiServerMCPClient(
     {
         "gmail": {
-        "command": "python",
-        "args": ["main.py"],
-        "transport":"stdio"
+        # "command": "python",
+        # "args": ["main.py"],
+        "url":"http://localhost:8001/mcp",
+        "transport":"streamable_http",
+        "headers": {
+                "Authorization": "Bearer",
+                "X-Custom-Header": "custom-value"
+            },
         }
     
     }
