@@ -22,14 +22,15 @@ async def client_func():
     tools = await client.get_tools()
     # print(tools[0])
 
-    result = await tools[4].ainvoke({
+    result = await tools[1].ainvoke({
        "data":{
-        # "to": ["samuvel@wizzgeeks.com"],
-        # "subject":"simple",
+        "to": ["samuvel@wizzgeeks.com"],
+        "subject":"simple",
+        "message":"Hi , this is samuvel raja",
         # "message_id": "Hello from MCP",
         # "user_id":"jajaa"
         # "query":"newer_than:7d"
-        "thread_id":"19ecf0d5c51976ad"
+        # "thread_id":"19ecf0d5c51976ad"
         }
     })
     if result:

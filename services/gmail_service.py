@@ -4,15 +4,26 @@ import os
 
 from google.oauth2.credentials import Credentials
 from core.exceptions import TokenNotFoundError
+from helper.common import Common
 
 
-def get_gmail_tools(ACCESS_TOKEN,REFRESH_TOKEN):
-    if ACCESS_TOKEN is None:
-        raise TokenNotFoundError("ACCESS_TOKEN ERROR","ACCESS_TOKEN expired or invalid")
+def get_gmail_tools():
+    auth_token = Common.get_header_authorization()
+    user_data = Common.get_user(auth_token)
+    
+    if user_data is None:
+        raise TokenNotFoundError("USER_DATA_ERROR","USER_DATA Not found")
+    if user_data.get("access_token") is None:
+        raise TokenNotFoundError("ACCESS_TOKEN ERROR","ACCESS_TOKEN Not found")
+    if user_data.get("refresh_token") is None:
+        raise TokenNotFoundError("REFRESH_TOKEN ERROR","REFRESH_TOKEN Not found")
+
+    access_token = user_data.get("access_token")
+    refresh_token = user_data.get("refresh_token")
     try:
         creds = Credentials(
-        token=os.getenv("ACCESS_TOKEN"),
-        refresh_token=os.getenv("REFRESH_TOKEN"),
+        token=access_token,
+        refresh_token=refresh_token,
         token_uri=os.getenv("GOOGLE_TOKEN_URI"),
         client_id=os.getenv("GOOGLE_CLIENT_ID"),
         client_secret=os.getenv("GOOGLE_CLIENT_SECRET"),

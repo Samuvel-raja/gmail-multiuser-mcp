@@ -13,15 +13,12 @@ from fastmcp.dependencies import CurrentHeaders
 
 common =Common()
 
-tools = get_gmail_tools(os.getenv("ACCESS_TOKEN"),os.getenv("REFRESH_TOKEN"))
-
 mcp = FastMCP()
 
 class EmailInput(BaseModel):
    to:list[EmailStr]
    subject:str
    message:str
-   user_id:str
 
 class SearchEmailInput(BaseModel):
      query:str
@@ -34,12 +31,12 @@ class GetGmailThread(BaseModel):
 
 @mcp.tool()
 def create_gmail_draft(data:EmailInput):
+    tools =  get_gmail_tools()
     tool = tools.get("create_gmail_draft")
     if not tool:
         raise ToolNotFoundError("create_gmail_draft")
     try:
         payload = common.get_formatted_payload(data)
-        user_id = data.user_id
         result = tool.invoke(payload)
         return result
     except Exception as e:
@@ -48,6 +45,7 @@ def create_gmail_draft(data:EmailInput):
 
 @mcp.tool()
 def send_gmail_msg(data:EmailInput):
+    tools =  get_gmail_tools()
     tool = tools.get("send_gmail_message")
     if not tool:
         raise ToolNotFoundError("send_gmail_message")
@@ -62,6 +60,7 @@ def send_gmail_msg(data:EmailInput):
 
 @mcp.tool()
 def get_gmail_message(data:GetEmailInput):
+    tools =  get_gmail_tools()
     tool = tools.get("get_gmail_message")
     if not tool:
         raise ToolNotFoundError("get_gmail_message")
@@ -76,6 +75,7 @@ def get_gmail_message(data:GetEmailInput):
    
 @mcp.tool()
 def search_gmail(data:SearchEmailInput):
+    tools =  get_gmail_tools()
     tool = tools.get("search_gmail")
     if not tool:
         raise ToolNotFoundError("search_gmail")
@@ -90,7 +90,7 @@ def search_gmail(data:SearchEmailInput):
 
 @mcp.tool()
 def get_gmail_thread(data:GetGmailThread):
-    auth_token = common.get_header_authorization()
+    tools =  get_gmail_tools()
     tool = tools.get("get_gmail_thread")
     if not tool:
         raise ToolNotFoundError("get_gmail_thread")
