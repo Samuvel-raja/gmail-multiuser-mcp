@@ -8,10 +8,6 @@ from pydantic import BaseModel,EmailStr
 from helper.common import Common
 from core.exceptions import GmailToolError,ToolNotFoundError
 
-
-print("GOOGLE_CLIENT_ID =", os.getenv("GOOGLE_CLIENT_ID"), flush=True)
-print("BASE_URL =", os.getenv("BASE_URL"), flush=True)
-
 common =Common()
 
 mcp = FastMCP()

@@ -35,11 +35,14 @@ class Common:
             "Authorization": auth_token,
             "Content-Type": "application/json",
         }
+        print(os.getenv("BASE_URL"),"base url")
+        print(auth_token,"auth token")
         with httpx.Client() as client:
             response = client.get(
                 os.getenv("BASE_URL") + "user",
                 headers=headers
             )
+            print(response,"response")
             if response.status_code != 200:
                 return None
             return response.json()
