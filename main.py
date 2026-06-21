@@ -11,6 +11,9 @@ from fastmcp.server.dependencies import get_http_headers
 from fastmcp.dependencies import CurrentHeaders
 
 
+print("GOOGLE_CLIENT_ID =", os.getenv("GOOGLE_CLIENT_ID"), flush=True)
+print("BASE_URL =", os.getenv("BASE_URL"), flush=True)
+
 common =Common()
 
 mcp = FastMCP()
